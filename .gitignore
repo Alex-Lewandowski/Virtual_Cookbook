@@ -1,6 +1,9 @@
 # Default JupyterBook build output dir
 _build/
 
+# Notebooks imported by plugins/notebook-import; rebuilt on every book build
+external/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

@@ -1,25 +1,25 @@
 name: nightly-build
 
+# Builds and deploys the book every night. Each build imports the latest version
+# of every notebook listed under project.options.notebook_imports in myst.yml
+# (see plugins/notebook-import), so the published book follows upstream changes
+# without any sync workflow or pull request.
+
 on:
+  schedule:
+    - cron: "0 0 * * *" # Daily at 00:00 UTC
   workflow_dispatch:
-  # Runs nightly, right after sync-external-notebooks has pulled in upstream
-  # changes (that workflow holds the 00:00 UTC schedule).
-  workflow_run:
-    workflows:
-      - sync-external-notebooks
-    types:
-      - completed
 
 jobs:
   build:
     uses: ASFOpenSARlab/cookbook-actions/.github/workflows/build-book.yaml@main
     with:
       environment_manager: pixi
+      build_command: 'myst build --html'
 
   deploy:
     needs: build
     uses: ProjectPythia/cookbook-actions/.github/workflows/deploy-book.yaml@main
-
 
   link-check:
     uses: ProjectPythia/cookbook-actions/.github/workflows/link-checker.yaml@main

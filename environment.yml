@@ -9,3 +9,6 @@ dependencies:
   - jupyterlab
   - mystmd
   - jupyterlab-myst
+  # notebook-import plugin (plugins/notebook-import) runs on every book build
+  - pyyaml
+  - git

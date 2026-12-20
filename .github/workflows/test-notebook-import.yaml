@@ -1,0 +1,41 @@
+name: test-notebook-import
+
+# Runs the notebook-import plugin's tests whenever its code changes, so a broken
+# change is caught on the pull request instead of in the nightly build. The tests
+# use stand-in repositories and need no network access.
+
+on:
+  pull_request:
+    paths:
+      - plugins/notebook-import/**
+      - .github/workflows/test-notebook-import.yaml
+  push:
+    branches:
+      - main
+    paths:
+      - plugins/notebook-import/**
+      - .github/workflows/test-notebook-import.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: pip install pyyaml pytest
+
+      - name: Run tests
+        run: python -m pytest -v plugins/notebook-import/tests

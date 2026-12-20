@@ -1,31 +1,33 @@
 # See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
-  title: ASF Cookbook Template
-  github: https://github.com/ASFOpenSARlab/ASF_Cookbook_Template
+  title: ASF Virtual Cookbook
+  github: https://github.com/Alex-Lewandowski/Virtual_Cookbook
   authors:
     - name: ASF
   copyright: '2026'
+
+  # Imports the notebooks listed under options.notebook_imports every time the
+  # book is built. See plugins/notebook-import/README.md.
+  plugins:
+    - plugins/notebook-import/notebook-import.mjs
+
+  options:
+    notebook_imports:
+      # Each notebook is copied to external/<owner>/<repo>/<path in its repo>,
+      # with the images, local Python modules and data files it uses.
+      sources:
+        - url: https://github.com/ASFOpenSARlab/NISAR_Cookbook/blob/main/notebooks/search_stream_NISAR_asf_search.ipynb
+        - url: https://github.com/ASFOpenSARlab/opensarlab_MintPy_Recipe_Book/blob/main/4_Access_NISAR_Data.ipynb
+
+  # List each imported notebook here by its external/ path, or pick up several
+  # at once with a pattern, e.g. `- pattern: external/<owner>/<repo>/**/*.ipynb`.
   toc:
     - file: README.md
-    - title: Preamble
-      children:
-        - file: notebooks/how-to-cite.md
-    - title: Cookbook Set Up
-      children:
-        - file: notebooks/software_environment.ipynb
-        - file: notebooks/set_up_Earthdata_Login.md
-    - title: Introduction
-      children:
-        - file: CONTRIBUTING.md
-        - file: notebooks/notebook-template.ipynb
-    # >>> external notebooks: managed by .github/scripts/sync_external_notebooks.py, do not edit by hand
-    - title: "Community Notebooks"
+    - title: Community Notebooks
       children:
         - file: external/ASFOpenSARlab/NISAR_Cookbook/notebooks/search_stream_NISAR_asf_search.ipynb
         - file: external/ASFOpenSARlab/opensarlab_MintPy_Recipe_Book/4_Access_NISAR_Data.ipynb
-    # <<< external notebooks
 
 site:
   template: book-theme
-

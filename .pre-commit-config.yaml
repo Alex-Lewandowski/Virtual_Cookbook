@@ -1,5 +1,4 @@
-# external/ holds copies of upstream notebooks that are overwritten on every sync,
-# so reformatting them here would only be undone.
+# external/ holds copies of upstream notebooks, rebuilt on every book build.
 exclude: ^external/
 
 repos:
